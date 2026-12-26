@@ -1,163 +1,164 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@drawable/horizon_los_santos_bg"
-    android:fillViewport="true"
-    android:clipToPadding="false"
-    android:overScrollMode="never">
+<?xml version=\"1.0\" encoding=\"utf-8\"?>
+<ScrollView xmlns:android=\"http://schemas.android.com/apk/res/android\"
+    xmlns:app=\"http://schemas.android.com/apk/res-auto\"
+    android:layout_width=\"match_parent\"
+    android:layout_height=\"match_parent\"
+    android:background=\"#000000\"
+    android:fillViewport=\"true\"
+    android:clipToPadding=\"false\"
+    android:overScrollMode=\"never\">
 
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
-        android:orientation="vertical"
-        android:layoutDirection="rtl"
-        android:paddingStart="20dp"
-        android:paddingTop="18dp"
-        android:paddingEnd="20dp"
-        android:paddingBottom="24dp">
+        android:layout_width=\"match_parent\"
+        android:layout_height=\"wrap_content\"
+        android:gravity=\"center_horizontal\"
+        android:orientation=\"vertical\"
+        android:layoutDirection=\"rtl\"
+        android:paddingStart=\"20dp\"
+        android:paddingTop=\"18dp\"
+        android:paddingEnd=\"20dp\"
+        android:paddingBottom=\"24dp\">
 
         <ImageView
-            android:id="@+id/imageView"
-            android:layout_width="92dp"
-            android:layout_height="92dp"
-            android:contentDescription="شعار Horizon RP"
-            android:scaleType="fitCenter"
-            app:srcCompat="@drawable/logo" />
+            android:id=\"@+id/imageView\"\n
+            android:layout_width=\"92dp\"\n
+            android:layout_height=\"92dp\"\n
+            android:contentDescription=\"شعار Horizon RP\"\n
+            android:scaleType=\"fitCenter\"\n
+            app:srcCompat=\"@drawable/logo\" />
 
         <TextView
-            android:id="@+id/textView9"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:fontFamily="sans-serif-bold"
-            android:gravity="center"
-            android:text="هورايزن آر بي • لوس سانتوس"
-            android:textColor="@color/white"
-            android:textSize="20sp" />
+            android:layout_width=\"wrap_content\"\n
+            android:layout_height=\"wrap_content\"\n
+            android:layout_marginTop=\"6dp\"\n
+            android:fontFamily=\"sans-serif-bold\"\n
+            android:gravity=\"center\"\n
+            android:text=\"هورايزن آر بي • لوس سانتوس\"\n
+            android:textColor=\"@color/white\"\n
+            android:textSize=\"20sp\" />
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
-            android:gravity="center"
-            android:text="عِش قصتك في عالم Horizon RP"
-            android:textColor="#D9FFFFFF"
-            android:textSize="14sp" />
+            android:layout_width=\"wrap_content\"\n
+            android:layout_height=\"wrap_content\"\n
+            android:layout_marginTop=\"3dp\"\n
+            android:gravity=\"center\"\n
+            android:text=\"46.224.77.130:8899\"\n
+            android:textColor=\"#D9FFFFFF\"\n
+            android:textSize=\"14sp\" />
 
         <Button
-            android:id="@+id/home_connect_button"
-            android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginTop="16dp"
-            android:background="@drawable/horizon_button"
-            android:fontFamily="sans-serif-bold"
-            android:stateListAnimator="@null"
-            android:text="دخول إلى السيرفر"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:textSize="17sp" />
+            android:id=\"@+id/home_connect_button\"\n
+            android:layout_width=\"match_parent\"\n
+            android:layout_height=\"54dp\"\n
+            android:layout_marginTop=\"16dp\"\n
+            android:background=\"@drawable/horizon_button\"\n
+            android:fontFamily=\"sans-serif-bold\"\n
+            android:stateListAnimator=\"@null\"\n
+            android:text=\"دخول إلى السيرفر\"\n
+            android:textAllCaps=\"false\"\n
+            android:textColor=\"@color/white\"\n
+            android:textSize=\"17sp\" />
 
         <LinearLayout
-            android:id="@+id/discord_card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:background="@drawable/horizon_card"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:minHeight="82dp"
-            android:orientation="horizontal"
-            android:padding="14dp">
+            android:id=\"@+id/discord_card\"\n
+            android:layout_width=\"match_parent\"\n
+            android:layout_height=\"wrap_content\"\n
+            android:layout_marginTop=\"14dp\"\n
+            android:background=\"@drawable/horizon_card\"\n
+            android:clickable=\"true\"\n
+            android:focusable=\"true\"\n
+            android:gravity=\"center_vertical\"\n
+            android:minHeight=\"82dp\"\n
+            android:orientation=\"horizontal\"\n
+            android:padding=\"14dp\">
 
             <ImageView
-                android:id="@+id/discord_logo"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:contentDescription="ديسكورد"
-                android:scaleType="fitCenter"
-                app:srcCompat="@drawable/discord_logo" />
+                android:id=\"@+id/discord_logo\"\n
+                android:layout_width=\"44dp\"\n
+                android:layout_height=\"44dp\"\n
+                android:contentDescription=\"ديسكورد\"\n
+                android:scaleType=\"fitCenter\"\n
+                app:srcCompat=\"@drawable/discord_logo\" />
 
             <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:layout_width=\"0dp\"\n
+                android:layout_height=\"wrap_content\"\n
+                android:layout_marginStart=\"12dp\"\n
+                android:layout_weight=\"1\"\n
+                android:orientation=\"vertical\">
+
                 <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-bold"
-                    android:text="انضم إلى مجتمعنا"
-                    android:textColor="@color/white"
-                    android:textSize="16sp" />
+                    android:layout_width=\"match_parent\"\n
+                    android:layout_height=\"wrap_content\"\n
+                    android:fontFamily=\"sans-serif-bold\"\n
+                    android:text=\"انضم إلى مجتمعنا\"\n
+                    android:textColor=\"@color/white\"\n
+                    android:textSize=\"16sp\" />
+
                 <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:text="الأخبار والفعاليات والدعم عبر ديسكورد"
-                    android:textColor="#D9FFFFFF"
-                    android:textSize="12sp" />
+                    android:layout_width=\"match_parent\"\n
+                    android:layout_height=\"wrap_content\"\n
+                    android:layout_marginTop=\"3dp\"\n
+                    android:text=\"الأخبار والفعاليات والدعم عبر ديسكورد\"\n
+                    android:textColor=\"#D9FFFFFF\"\n
+                    android:textSize=\"12sp\" />
             </LinearLayout>
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:background="@drawable/horizon_button"
-                android:gravity="center"
-                android:minHeight="40dp"
-                android:paddingStart="12dp"
-                android:paddingEnd="12dp"
-                android:text="انضم الآن"
-                android:textColor="@color/white"
-                android:textSize="12sp" />
+                android:layout_width=\"wrap_content\"\n
+                android:layout_height=\"wrap_content\"\n
+                android:layout_marginStart=\"8dp\"\n
+                android:background=\"@drawable/horizon_button\"\n
+                android:gravity=\"center\"\n
+                android:minHeight=\"40dp\"\n
+                android:paddingStart=\"12dp\"\n
+                android:paddingEnd=\"12dp\"\n
+                android:text=\"انضم الآن\"\n
+                android:textColor=\"@color/white\"\n
+                android:textSize=\"12sp\" />
         </LinearLayout>
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:fontFamily="sans-serif-bold"
-            android:text="تابع أخبار Horizon RP"
-            android:textColor="@color/white"
-            android:textSize="14sp" />
+            android:layout_width=\"match_parent\"\n
+            android:layout_height=\"wrap_content\"\n
+            android:layout_marginTop=\"18dp\"\n
+            android:fontFamily=\"sans-serif-bold\"\n
+            android:text=\"تابع أخبار Horizon RP\"\n
+            android:textColor=\"@color/white\"\n
+            android:textSize=\"14sp\" />
 
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:gravity="center"
-            android:orientation="horizontal">
+            android:layout_width=\"match_parent\"\n
+            android:layout_height=\"wrap_content\"\n
+            android:layout_marginTop=\"6dp\"\n
+            android:gravity=\"center\"\n
+            android:orientation=\"horizontal\">
+
             <ImageView
-                android:id="@+id/youtube_logo"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_margin="7dp"
-                android:background="@drawable/horizon_card"
-                android:contentDescription="يوتيوب"
-                android:padding="11dp"
-                app:srcCompat="@drawable/youtube_logo" />
+                android:id=\"@+id/youtube_logo\"\n
+                android:layout_width=\"48dp\"\n
+                android:layout_height=\"48dp\"\n
+                android:layout_margin=\"7dp\"\n
+                android:background=\"@drawable/horizon_card\"\n
+                android:padding=\"11dp\"\n
+                app:srcCompat=\"@drawable/youtube_logo\" />
+
             <ImageView
-                android:id="@+id/internet_button"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_margin="7dp"
-                android:background="@drawable/horizon_card"
-                android:contentDescription="الموقع الإلكتروني"
-                android:padding="11dp"
-                app:srcCompat="@drawable/internet" />
+                android:id=\"@+id/internet_button\"\n
+                android:layout_width=\"48dp\"\n
+                android:layout_height=\"48dp\"\n
+                android:layout_margin=\"7dp\"\n
+                android:background=\"@drawable/horizon_card\"\n
+                android:padding=\"11dp\"\n
+                app:srcCompat=\"@drawable/internet\" />
         </LinearLayout>
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:gravity="center"
-            android:text="هورايزن آر بي • لوس سانتوس"
-            android:textColor="#BFFFFFFF"
-            android:textSize="11sp" />
+            android:layout_width=\"match_parent\"\n
+            android:layout_height=\"wrap_content\"\n
+            android:layout_marginTop=\"5dp\"\n
+            android:gravity=\"center\"\n
+            android:text=\"هورايزن آر بي • لوس سانتوس\"\n
+            android:textColor=\"#BFFFFFFF\"\n
+            android:textSize=\"11sp\" />
     </LinearLayout>
 </ScrollView>
