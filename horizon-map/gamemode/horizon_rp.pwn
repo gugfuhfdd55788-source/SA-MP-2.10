@@ -24,17 +24,17 @@ public OnGameModeInit()
     Horizon_CreateZones();
     SetWeather(2);
     SetWorldTime(19);
-    AddPlayerClass(0, -350.0, -1000.0, 30.0, 0.0, 0, 0, 0, 0, 0, 0);
-    AddPlayerClass(105, -350.0, -1000.0, 30.0, 0.0, 0, 0, 0, 0, 0, 0);
-    AddStaticVehicle(411, -345.0, -990.0, 30.0, 90.0, 1, 1);
-    AddStaticVehicle(522, -342.0, -1010.0, 30.0, 90.0, 3, 3);
-    AddStaticVehicle(400, -355.0, -990.0, 30.0, 90.0, 0, 0);
+    AddPlayerClass(0, 1850.0, -1350.0, 18.0, 0.0, 0, 0, 0, 0, 0, 0);
+    AddPlayerClass(105, 1850.0, -1350.0, 18.0, 0.0, 0, 0, 0, 0, 0, 0);
+    AddStaticVehicle(411, 1855.0, -1340.0, 18.0, 90.0, 1, 1);
+    AddStaticVehicle(522, 1858.0, -1360.0, 18.0, 90.0, 3, 3);
+    AddStaticVehicle(400, 1845.0, -1340.0, 18.0, 90.0, 0, 0);
     return 1;
 }
 
 public OnPlayerConnect(playerid)
 {
-    SetSpawnInfo(playerid, 0, 0, -350.0, -1000.0, 30.0, 0.0, 0, 0, 0, 0, 0, 0);
+    SetSpawnInfo(playerid, 0, 0, 1850.0, -1350.0, 18.0, 0.0, 0, 0, 0, 0, 0, 0);
     new name[MAX_PLAYER_NAME], msg[96];
     GetPlayerName(playerid, name, sizeof(name));
     format(msg, sizeof(msg), "* %s joined the server.", name);
@@ -55,15 +55,16 @@ public OnPlayerDisconnect(playerid, reason)
 
 public OnPlayerRequestClass(playerid, classid)
 {
-    SetPlayerPos(playerid, -350.0, -1000.0, 30.0);
+    SetPlayerPos(playerid, 1850.0, -1350.0, 18.0);
     SetPlayerFacingAngle(playerid, 0.0);
-    SetPlayerCameraPos(playerid, -350.0, -990.0, 32.5);
-    SetPlayerCameraLookAt(playerid, -350.0, -1000.0, 30.0);
+    SetPlayerCameraPos(playerid, 1850.0, -1340.0, 20.5);
+    SetPlayerCameraLookAt(playerid, 1850.0, -1350.0, 18.0);
     return 1;
 }
 
 public OnPlayerSpawn(playerid)
 {
+    SetPlayerPos(playerid, 1850.0, -1350.0, 18.0);
     SetPlayerInterior(playerid, 0);
     SetPlayerVirtualWorld(playerid, 0);
     SetPlayerHealth(playerid, 100.0);
