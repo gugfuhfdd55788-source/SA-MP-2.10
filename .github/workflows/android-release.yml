@@ -65,6 +65,11 @@ jobs:
           test -s "$APK"
           unzip -l "$APK" | grep -E 'lib/(arm64-v8a|armeabi-v7a)/lib(GTASA|samp)\.so'
           unzip -l "$APK" | grep -E 'assets/Text/american\.gxt|mipmap-.*/ic_launcher\.png'
+          unzip -l "$APK" | grep -E 'assets/SAMP/gta\.dat'
+          unzip -l "$APK" | grep -E 'assets/data/maps/lsme/lsme\.IPL'
+          unzip -l "$APK" | grep -E 'assets/data/maps/lsme/lsme\.IDE'
+          unzip -p "$APK" assets/SAMP/gta.dat | grep -F 'DATA\MAPS\lsme\lsme.IPL'
+          unzip -p "$APK" assets/SAMP/gta.dat | grep -F 'DATA\MAPS\lsme\lsme.IDE'
           "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose "$APK"
           sha256sum "$APK"
 

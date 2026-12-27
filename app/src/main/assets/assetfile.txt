@@ -1,4 +1,4 @@
-123
+126
 assetfile.txt
 scache.txt
 scache_small.txt
@@ -122,3 +122,6 @@ xml/car_data_iPhone.xml
 xml/color_palete.xml
 xml/item_data.xml
 xml/part_data.xml
+SAMP/gta.dat
+data/maps/lsme/lsme.IPL
+data/maps/lsme/lsme.IDE
