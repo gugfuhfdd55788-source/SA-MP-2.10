@@ -35,6 +35,7 @@ public final class HorizonConfig {
 
     /** Horizon RP Downtown Los Santos [V] pack (internal download from GitHub Release). */
     public static final String MAP_PACK_BASE_URL = "https://github.com/gugfuhfdd55788-source/SA-MP-2.10/releases/download/horizon-dt-v1/";
+    /** Local destination paths (relative to external files root). */
     public static final String[] MAP_PACK_FILES = {
             "texdb/HORIZON_DT.IMG",
             "texdb/horizon/horizon.txt",
@@ -44,6 +45,17 @@ public final class HorizonConfig {
             "data/maps/hdt/hdt.IDE",
             "data/maps/hdt/hdt.IPL",
             "data/maps/hdt/ls_v_downtown.col"
+    };
+    /** Remote asset names on the GitHub Release (flat, no directories). */
+    public static final String[] MAP_PACK_REMOTE = {
+            "HORIZON_DT.IMG",
+            "horizon.txt",
+            "horizon.dxt.dat",
+            "horizon.dxt.toc",
+            "horizon.dxt.tmb",
+            "hdt.IDE",
+            "hdt.IPL",
+            "ls_v_downtown.col"
     };
     public static final long[] MAP_PACK_SIZES = {
             38817792L, 0L, 61263884L, 0L, 0L, 0L, 0L, 3532756L

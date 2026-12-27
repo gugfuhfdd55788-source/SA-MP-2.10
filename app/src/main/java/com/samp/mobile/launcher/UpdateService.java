@@ -385,13 +385,14 @@ public class UpdateService extends Service {
                 File f = new File(root + rel);
                 long expected = (i < HorizonConfig.MAP_PACK_SIZES.length) ? HorizonConfig.MAP_PACK_SIZES[i] : 0L;
                 if (!f.exists() || (expected > 0 && f.length() != expected)) {
-                    mUpdateFiles.add(HorizonConfig.MAP_PACK_BASE_URL + rel);
+                    String remote = (i < HorizonConfig.MAP_PACK_REMOTE.length) ? HorizonConfig.MAP_PACK_REMOTE[i] : rel.substring(rel.lastIndexOf('/') + 1);
+                    // Encode destination rel path after '#' marker so startDataUpdating can recover it
+                    // (GitHub Release assets are flat; URL path alone loses the folder).
+                    mUpdateFiles.add(HorizonConfig.MAP_PACK_BASE_URL + remote + "#hdt:" + rel);
                     String name = rel.substring(rel.lastIndexOf('/') + 1);
                     mUpdateFilesName.add(name);
                     mUpdateFilesSize.add(expected);
                     mUpdateGameDataSize += expected;
-                    // Also register a local-path alias so retry logic/delete targets the right file:
-                    // startDataUpdating derives local path from the URL's trailing rel path (see below).
                 }
             }
         } catch (Exception e) {
@@ -485,8 +486,13 @@ public class UpdateService extends Service {
             String entryPath = String.valueOf(arrayList.get(intRef.element));
             String localRel = entryPath;
             if (entryPath.startsWith("http")) {
-                int idx = entryPath.indexOf("horizon-dt-v1/");
-                localRel = (idx >= 0) ? entryPath.substring(idx + "horizon-dt-v1/".length()) : entryPath.substring(entryPath.lastIndexOf('/') + 1);
+                int hashIdx = entryPath.indexOf("#hdt:");
+                if (hashIdx >= 0) {
+                    localRel = entryPath.substring(hashIdx + 5);
+                } else {
+                    int idx = entryPath.indexOf("horizon-dt-v1/");
+                    localRel = (idx >= 0) ? entryPath.substring(idx + "horizon-dt-v1/".length()) : entryPath.substring(entryPath.lastIndexOf('/') + 1);
+                }
             }
             String string = getExternalFilesDir(null) + "/" + localRel;
 
@@ -504,7 +510,7 @@ public class UpdateService extends Service {
             Log.d("x1y2z", "startDataUpdating " + mUpdateGameDataSize + " " + mUpdateGameDataSizeUpdated);
 
             mDownloadingStatus = true;
-            String downloadUrl = entryPath.startsWith("http") ? entryPath : HorizonConfig.FILES_BASE_URL + entryPath;
+            String downloadUrl = entryPath.startsWith("http") ? entryPath.substring(0, Math.max(0, entryPath.indexOf('#'))) : HorizonConfig.FILES_BASE_URL + entryPath;
             PRDownloader.download(downloadUrl, string.replace(arrayList1.get(intRef.element).toString(), ""), String.valueOf(arrayList1.get(intRef.element))).build().setOnStartOrResumeListener(null).setOnPauseListener(null).setOnCancelListener(null).setOnProgressListener(new OnProgressListener() {
                 @Override
                 public void onProgress(Progress progress) {
