@@ -3,6 +3,7 @@
 #include <streamer>
 #include "horizon_map.inc"
 #include "horizon_zones.inc"
+#include "horizon_ground.inc"
 
 main()
 {
@@ -20,21 +21,26 @@ public OnGameModeInit()
     print(" HORIZON RP - LOS SANTOS NEXT GENERATION WORLD");
     print(" Loading Horizon world map...");
     print("----------------------------------");
+    Horizon_BuildGround();
     Horizon_BuildMap();
     Horizon_CreateZones();
     SetWeather(2);
     SetWorldTime(19);
-    AddPlayerClass(0, 1850.0, -1350.0, 18.0, 0.0, 0, 0, 0, 0, 0, 0);
-    AddPlayerClass(105, 1850.0, -1350.0, 18.0, 0.0, 0, 0, 0, 0, 0, 0);
-    AddStaticVehicle(411, 1855.0, -1340.0, 18.0, 90.0, 1, 1);
-    AddStaticVehicle(522, 1858.0, -1360.0, 18.0, 90.0, 3, 3);
-    AddStaticVehicle(400, 1845.0, -1340.0, 18.0, 90.0, 0, 0);
+    AddPlayerClass(0, -1650.0, -450.0, 8.0, 0.0, 0, 0, 0, 0, 0, 0);
+    AddPlayerClass(105, -1650.0, -450.0, 8.0, 0.0, 0, 0, 0, 0, 0, 0);
+    AddStaticVehicle(411, -1645.0, -440.0, 8.0, 90.0, 1, 1);
+    AddStaticVehicle(522, -1642.0, -460.0, 8.0, 90.0, 3, 3);
+    AddStaticVehicle(400, -1655.0, -440.0, 8.0, 90.0, 0, 0);
     return 1;
 }
 
 public OnPlayerConnect(playerid)
 {
-    SetSpawnInfo(playerid, 0, 0, 1850.0, -1350.0, 18.0, 0.0, 0, 0, 0, 0, 0, 0);
+    // Replace the original SA map inside the Horizon city area with the new map:
+    // remove all stock buildings around the new city centre (radius covers the whole city),
+    // then our ground plates + FBX objects are the visible city.
+    RemoveBuildingForPlayer(playerid, -1, -100.0, -260.0, 10.0, 3200.0);
+    SetSpawnInfo(playerid, 0, 0, -1650.0, -450.0, 8.0, 0.0, 0, 0, 0, 0, 0, 0);
     new name[MAX_PLAYER_NAME], msg[96];
     GetPlayerName(playerid, name, sizeof(name));
     format(msg, sizeof(msg), "* %s joined the server.", name);
@@ -55,16 +61,16 @@ public OnPlayerDisconnect(playerid, reason)
 
 public OnPlayerRequestClass(playerid, classid)
 {
-    SetPlayerPos(playerid, 1850.0, -1350.0, 18.0);
+    SetPlayerPos(playerid, -1650.0, -450.0, 8.0);
     SetPlayerFacingAngle(playerid, 0.0);
-    SetPlayerCameraPos(playerid, 1850.0, -1340.0, 20.5);
-    SetPlayerCameraLookAt(playerid, 1850.0, -1350.0, 18.0);
+    SetPlayerCameraPos(playerid, -1650.0, -440.0, 10.5);
+    SetPlayerCameraLookAt(playerid, -1650.0, -450.0, 8.0);
     return 1;
 }
 
 public OnPlayerSpawn(playerid)
 {
-    SetPlayerPos(playerid, 1850.0, -1350.0, 18.0);
+    SetPlayerPos(playerid, -1650.0, -450.0, 8.0);
     SetPlayerInterior(playerid, 0);
     SetPlayerVirtualWorld(playerid, 0);
     SetPlayerHealth(playerid, 100.0);
