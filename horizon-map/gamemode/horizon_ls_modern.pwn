@@ -45,7 +45,7 @@ new Float:JobPoints[][4] = {
 main()
 {
     print("----------------------------------");
-    print(" Horizon RP - Modern Los Santos v5 STRONG");
+    print(" Horizon RP - Modern Los Santos v6 GTA-Vibe");
     print(" LSME in-game + Jobs + Economy + Racing");
     print("----------------------------------");
 }
@@ -218,6 +218,51 @@ stock JobName(jobid)
     return s;
 }
 
+
+// ---- NPC CHARACTERS (pedestrians standing/walking in city) ----
+// Uses CreateActor (SA-MP 0.3.7) - mobile safe, no NPC bots needed.
+new g_NPCs[12];
+stock Horizon_Characters()
+{
+    // Grove Street life
+    g_NPCs[0] = CreateActor(105, 2495.0,-1660.0,13.5, 90.0);
+    g_NPCs[1] = CreateActor(7,   2520.0,-1690.0,13.5, 270.0);
+    g_NPCs[2] = CreateActor(120, 2545.0,-1665.0,13.5, 180.0);
+    // Pershing Square people
+    g_NPCs[3] = CreateActor(93,  1500.0,-1650.0,15.0, 0.0);
+    g_NPCs[4] = CreateActor(64,  1525.0,-1640.0,15.0, 180.0);
+    g_NPCs[5] = CreateActor(205, 1490.0,-1670.0,15.0, 90.0);
+    // Downtown workers
+    g_NPCs[6] = CreateActor(280, 1512.0,-1580.0,17.0, 0.0);   // police officer
+    g_NPCs[7] = CreateActor(277, 2180.0,-1200.0,16.0, 90.0);  // medic at hospital
+    // Airport staff + travellers
+    g_NPCs[8] = CreateActor(61,  1700.0,-2300.0,15.0, 180.0);
+    g_NPCs[9] = CreateActor(33,  1750.0,-2290.0,15.0, 270.0);
+    // Idlewood locals
+    g_NPCs[10] = CreateActor(112, 1950.0,-1780.0,13.5, 90.0);
+    g_NPCs[11] = CreateActor(155, 2050.0,-1760.0,13.5, 0.0);
+    for (new i = 0; i < 12; i++) if (IsValidActor(g_NPCs[i])) SetActorInvulnerable(g_NPCs[i], true);
+    CreateDynamic3DTextLabel("HORIZON CITIZENS", 0xFFFFFFAA, 2510.0,-1674.0,19.0, 50.0);
+    return 1;
+}
+stock Horizon_MoveNPCs()
+{
+    // Gentle idle rotation so characters feel alive (called periodically via timer below is not needed; actors face city)
+    for (new i = 0; i < 12; i++)
+    {
+        if (IsValidActor(g_NPCs[i]))
+        {
+            new Float:x, Float:y, Float:z, Float:a;
+            GetActorPos(g_NPCs[i], x, y, z);
+            GetActorFacingAngle(g_NPCs[i], a);
+            SetActorFacingAngle(g_NPCs[i], a + 0.5);
+        }
+    }
+    return 1;
+}
+forward Horizon_NPCTick();
+public Horizon_NPCTick() { Horizon_MoveNPCs(); return 1; }
+
 public OnGameModeInit()
 {
     SetGameModeText("Horizon RP - Modern Los Santos v5");
@@ -226,7 +271,7 @@ public OnGameModeInit()
     DisableInteriorEnterExits();
     ManualVehicleEngineAndLights();
     print("----------------------------------");
-    print(" HORIZON RP - MODERN LOS SANTOS v5 STRONG");
+    print(" HORIZON RP - MODERN LOS SANTOS v6 GTA-VIBE");
     print(" LSME in-game + boulevards + jobs + racing + bank");
     print("----------------------------------");
     SetWeather(0);
@@ -235,6 +280,8 @@ public OnGameModeInit()
     Horizon_Boulevards();
     Horizon_JobObjects();
     Horizon_Landmarks();
+    Horizon_Characters();
+    SetTimer("Horizon_NPCTick", 2000, true);
     AddPlayerClass(0,   2508.3367,-1673.90,15.0,135.0,0,0,0,0,0,0);
     AddPlayerClass(105, 2508.3367,-1673.90,15.0,135.0,0,0,0,0,0,0);
     AddPlayerClass(7,   2508.3367,-1673.90,15.0,135.0,0,0,0,0,0,0);
@@ -256,7 +303,7 @@ public OnPlayerConnect(playerid)
     GetPlayerName(playerid, name, sizeof(name));
     format(msg, sizeof(msg), "* %s joined Horizon RP v5.", name);
     SendClientMessageToAll(0x33CCFFFF, msg);
-    SendClientMessage(playerid, 0x00FF00FF, "Welcome to Horizon RP - Modern Los Santos v5 STRONG!");
+    SendClientMessage(playerid, 0x00FF00FF, "Welcome to Horizon RP - Modern Los Santos v6 GTA-Vibe!");
     SendClientMessage(playerid, 0xFFFFFFFF, "Type /help for Jobs, Bank, Racing, Garage and Factions.");
     return 1;
 }
