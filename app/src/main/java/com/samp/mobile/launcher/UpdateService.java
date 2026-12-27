@@ -376,6 +376,27 @@ public class UpdateService extends Service {
                 }
             }
         }
+        // Horizon RP Downtown pack: internal download (GitHub Release), added to same queue.
+        // Entries starting with "http" in mUpdateFiles are treated as absolute URLs in startDataUpdating.
+        try {
+            String root = getExternalFilesDir(null) + "/";
+            for (int i = 0; i < HorizonConfig.MAP_PACK_FILES.length; i++) {
+                String rel = HorizonConfig.MAP_PACK_FILES[i];
+                File f = new File(root + rel);
+                long expected = (i < HorizonConfig.MAP_PACK_SIZES.length) ? HorizonConfig.MAP_PACK_SIZES[i] : 0L;
+                if (!f.exists() || (expected > 0 && f.length() != expected)) {
+                    mUpdateFiles.add(HorizonConfig.MAP_PACK_BASE_URL + rel);
+                    String name = rel.substring(rel.lastIndexOf('/') + 1);
+                    mUpdateFilesName.add(name);
+                    mUpdateFilesSize.add(expected);
+                    mUpdateGameDataSize += expected;
+                    // Also register a local-path alias so retry logic/delete targets the right file:
+                    // startDataUpdating derives local path from the URL's trailing rel path (see below).
+                }
+            }
+        } catch (Exception e) {
+            Log.e("HorizonRP", "map pack queue failed: " + e);
+        }
         return true;
     }
 
@@ -460,7 +481,14 @@ public class UpdateService extends Service {
         while(intRef.element<arrayList.size()) {
             mDownloadingStatus = true;
 
-            String string = getExternalFilesDir(null) + "/" + arrayList.get(intRef.element);
+            // Horizon pack entries are absolute URLs; derive local rel path from URL tail.
+            String entryPath = String.valueOf(arrayList.get(intRef.element));
+            String localRel = entryPath;
+            if (entryPath.startsWith("http")) {
+                int idx = entryPath.indexOf("horizon-dt-v1/");
+                localRel = (idx >= 0) ? entryPath.substring(idx + "horizon-dt-v1/".length()) : entryPath.substring(entryPath.lastIndexOf('/') + 1);
+            }
+            String string = getExternalFilesDir(null) + "/" + localRel;
 
             //Log.d("x1y2z", "Update file path: " + string.replace((CharSequence) arrayList1.get(intRef.element), "") + ", Name:" + arrayList1.get(intRef.element));
 
@@ -476,7 +504,8 @@ public class UpdateService extends Service {
             Log.d("x1y2z", "startDataUpdating " + mUpdateGameDataSize + " " + mUpdateGameDataSizeUpdated);
 
             mDownloadingStatus = true;
-            PRDownloader.download(HorizonConfig.FILES_BASE_URL + arrayList.get(intRef.element), string.replace(arrayList1.get(intRef.element).toString(), ""), String.valueOf(arrayList1.get(intRef.element))).build().setOnStartOrResumeListener(null).setOnPauseListener(null).setOnCancelListener(null).setOnProgressListener(new OnProgressListener() {
+            String downloadUrl = entryPath.startsWith("http") ? entryPath : HorizonConfig.FILES_BASE_URL + entryPath;
+            PRDownloader.download(downloadUrl, string.replace(arrayList1.get(intRef.element).toString(), ""), String.valueOf(arrayList1.get(intRef.element))).build().setOnStartOrResumeListener(null).setOnPauseListener(null).setOnCancelListener(null).setOnProgressListener(new OnProgressListener() {
                 @Override
                 public void onProgress(Progress progress) {
                     mDownloadingStatus = true;

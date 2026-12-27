@@ -967,7 +967,7 @@ int CTextureDatabaseRuntime__GetEntry_hook(uintptr_t thiz, const char* a2, bool*
 uintptr_t (*CTxdStore__TxdStoreFindCB)(const char *a1);
 uintptr_t CTxdStore__TxdStoreFindCB_hook(const char *a1)
 {
-	static char* texdbs[] = { "samp", "gta_int", "gta3" };
+	static char* texdbs[] = { "horizon", "samp", "gta_int", "gta3" };
 	for(auto &texdb : texdbs)
 	{
 		// TextureDatabaseRuntime::GetDatabase

@@ -661,6 +661,8 @@ bool CGame::InitialiseRenderWare() {
     TextureDatabaseRuntime::Load("txd", false, TextureDatabaseFormat::DF_Default);
     TextureDatabaseRuntime::Load("gta3", false, TextureDatabaseFormat::DF_Default);
     TextureDatabaseRuntime::Load("gta_int", false, TextureDatabaseFormat::DF_Default);
+    // Horizon RP Downtown pack textures (optional: skipped safely if not downloaded yet)
+    TextureDatabaseRuntime::Load("horizon", false, TextureDatabaseFormat::DF_DXT);
     TextureDatabaseRuntime::Load("player", false, TextureDatabaseFormat::DF_PVR);
     TextureDatabaseRuntime::Load("menu", false, TextureDatabaseFormat::DF_PVR);
     //TextureDatabaseRuntime::Load("cutscene", false, TextureDatabaseFormat::DF_Default);
