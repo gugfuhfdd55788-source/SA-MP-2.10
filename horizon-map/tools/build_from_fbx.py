@@ -201,7 +201,7 @@ def main():
         for p in ps:
             lines.append(
                 f"    CreateDynamicObject({p['model']}, {p['x']:.2f}, {p['y']:.2f}, {p['z']:.2f}, "
-                f"0.00, 0.00, {p['rz']:.2f}, -1, -1, -1, {p['drawdist']:.2f}, 1000.00); c++;"
+                f"0.00, 0.00, {p['rz']:.2f}, -1, -1, -1, 250.00, 400.00); c++;"
             )
         lines.append("    return c;")
         lines.append("}")
