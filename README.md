@@ -4,18 +4,19 @@
 
 اللانشر مهيأ بالكامل بهوية Horizon RP: الاسم، الشعار (أبراج زجاجية على شكل H عند الغروب)، الأيقونة (أفق لوس سانتوس وقت الغروب — مطابقة لخلفية اللانشر)، والخادم الافتراضي `85.208.9.224:5774`، وقناة تحديث ملفات اللعبة `samp-mobile.shop`.
 
-## الخريطة — Horizon RP World (`horizon-map/`)
+## الخريطة — Horizon RP World (`horizon-map/`) — مدينة FBX كاملة (2.1.7)
 
-الخريطة موجودة الآن داخل المستودع كحزمة خادم جاهزة للتركيب:
+دُمجت خريطة `HORIZON_MAP.zip` المرفوعة (17 ملف FBX + ملف Blender لمدينة كاملة: تضاريس، طرق سريعة، جسور، أنفاق، جبال، مطار، شواطئ + 11,454 قطعة منفردة في 8 أحياء) داخل المستودع كحزمة خادم تعمل اليوم مع هذا اللانشر:
 
-- **976 أوبجكت ديناميكي** (`CreateDynamicObject` + streamer plugin) موزعة على **18 حي**: Downtown, Vinewood, Vespucci, Richman, Rockford, La Mesa, LSIA, Port, Sandy Shores, Mount Chiliad + المناطق الحصرية: Horizon Island (بجسر وجزر صناعية), Horizon Financial District, Horizon Arena, Horizon Motorplex, Horizon Resort, Horizon Metro, Horizon Tech Park, Horizon Wildlands.
-- المرجع البصري هو **Los Santos من GTA V** (أبراج حديثة، ساحل، ميناء، مطار، جبال) — بدون نسخ تخطيط أحياء San Andreas، وبدون استيراد أصول GTA V (غير متوافقة مع محرك San Andreas أصلًا).
-- كل الـ Model IDs المستخدمة **موثقة** من قاعدة Prineside وقائمة SA-MP Wiki — لا IDs مخترعة.
-- الملفات: `horizon-map/gamemode/horizon_map.inc` + `horizon_zones.inc` (مولّدة)، قالب مود `horizon_rp.pwn`، إعدادات خادم `server.cfg.example`، ومانيفست `map_manifest.json` (أحياء + نقاط ظهور).
-- إعادة توليد الخريطة: `python3 horizon-map/tools/build_horizon_map.py`
-- التوثيق الكامل: [تخطيط العالم](horizon-map/docs/MAP_LAYOUT.md) · [خط إنتاج DFF/TXD للمرحلة الثانية](horizon-map/docs/BUILD_DFF_TXD.md) · [أماكن أنظمة RP](horizon-map/docs/RP_LOCATIONS.md) · [مرجع الـ IDs](horizon-map/docs/OBJECT_IDS.md)
+- **8,383 أوبجكت ديناميكي** (`CreateDynamicObject` + streamer plugin) مستخرجة من المواضع العالمية الحقيقية لقطع FBX، موزعة على 8 أحياء: Downtown Core، Commercial & Financial، Residential، Industrial & Power، Harbor & Port، Landmarks & Civic (16 معلمًا: برج Horizon، الساحة المركزية، البلدية، شرطة، مستشفى، فندق، مول، استاد، حلبة، مارينا، منتجع، وكالة، لوجستيات، تدريب شرطة، مرصد، محطة مركزية)، Coast & Beachfront، Hills & Observatory.
+- كل الـ Model IDs المستخدمة **موثقة** من قاعدة Prineside وقائمة SA-MP Wiki — لا IDs مخترعة (تم التحقق حتى من موديل السفينة الشراعية 8977 بعد اكتشاف أن 1930/1932 أكوام رقائق بوكر).
+- الملفات: `horizon-map/gamemode/horizon_map.inc` + `horizon_zones.inc` (مولّدة من FBX)، قالب مود `horizon_rp.pwn` (نقطة ظهور عند الساحة المركزية)، إعدادات خادم `server.cfg.example`، ومانيفست `server/map_manifest.json` + مواقع القطع الخام `server/fbx_placements.json`.
+- **مصدر FBX/Blend الأصلي محفوظ كاملًا** في `horizon-map/source-fbx/` لمرحلة DFF/TXD الثانية (تضاريس وطرق وجسور حقيقية كحزمة IMG عبر قناة تحديث اللانشر).
+- الخريطة السابقة (976 أوبجكت) محفوظة في `gamemode/horizon_map.inc.phase1.bak`.
+- إعادة توليد الخريطة من بيانات FBX: `python3 horizon-map/tools/build_from_fbx.py`
+- التوثيق الكامل: [تحويل FBX ودمجها](horizon-map/docs/FBX_CONVERSION.md) · [تخطيط العالم](horizon-map/docs/MAP_LAYOUT.md) · [خط إنتاج DFF/TXD للمرحلة الثانية](horizon-map/docs/BUILD_DFF_TXD.md) · [أماكن أنظمة RP](horizon-map/docs/RP_LOCATIONS.md) · [مرجع الـ IDs](horizon-map/docs/OBJECT_IDS.md)
 
-> ملاحظة هندسية مهمة: خريطة GTA V الأصلية لا يمكن نسخها إلى عميل San Andreas. الطريق الصحيح هو ما تم بناؤه هنا — عالم Horizon مبني بأوبجكتات متوافقة تعمل اليوم على أي خادم SA-MP/open.mp مع عميل هذا المستودع، ثم حزمة DFF/TXD مخصصة (تضاريس جزيرة حقيقية وأبراج أصلية) كمرحلة ثانية موثقة في `BUILD_DFF_TXD.md`.
+> ملاحظة هندسية مهمة: محرك San Andreas لا يقرأ FBX إطلاقًا، لذلك لا يمكن نسخ ملفات الخريطة كما هي داخل اللانشر. الدمج الصحيح هو ما تم هنا: تحويل كل قطعة إلى أوبجكت خادم ديناميكي يعمل اليوم على أي خادم SA-MP/open.mp مع عميل هذا المستودع، مع حفظ مصدر FBX الكامل لمرحلة DFF/TXD الموثقة في `BUILD_DFF_TXD.md`. التفاصيل في [`FBX_CONVERSION.md`](horizon-map/docs/FBX_CONVERSION.md).
 
 ## صور الخريطة (مطابقة 1:1 للبيانات الحقيقية)
 

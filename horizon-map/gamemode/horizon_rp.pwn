@@ -46,8 +46,10 @@ public OnFilterScriptExit()
 
 public OnPlayerConnect(playerid)
 {
-    // Default spawn: Los Santos International Airport (see map_manifest.json).
-    SetSpawnInfo(playerid, 0, 0, 120.0, -1950.0, 12.0, 90.0, 0, 0, 0, 0, 0, 0);
+    // Default spawn: Horizon Central Plaza (LM06_HORIZON_CENTRAL_PLAZA,
+    // centre of the FBX city layout at 0,-200). Verify Z once in an editor
+    // (ground there is ~4m in the source city; +8 keeps the spawn clear).
+    SetSpawnInfo(playerid, 0, 0, 0.0, -200.0, 8.0, 0.0, 0, 0, 0, 0, 0, 0);
     return 1;
 }
 

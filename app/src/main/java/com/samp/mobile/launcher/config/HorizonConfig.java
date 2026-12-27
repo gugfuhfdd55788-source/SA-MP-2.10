@@ -7,7 +7,10 @@ package com.samp.mobile.launcher.config;
  * server name, built-in server address, update channel and community
  * links. The map itself is server-side (see horizon-map/); this client
  * only connects to the Horizon RP server, whose gamemode streams the
- * Horizon world (Downtown, Vinewood, Vespucci, Horizon Island, ...).
+ * Horizon world built from the supplied FBX city (HORIZON_MAP.zip:
+ * Downtown, Commercial, Residential, Industrial, Harbor, Landmarks,
+ * Coast, Hills — 8,383 dynamic objects, see horizon-map/server/
+ * map_manifest.json). No client files are needed for the map itself.
  */
 public final class HorizonConfig {
 
