@@ -14,64 +14,145 @@
         android:gravity="center_horizontal"
         android:orientation="vertical"
         android:layoutDirection="rtl"
-        android:paddingStart="20dp"
-        android:paddingTop="18dp"
-        android:paddingEnd="20dp"
-        android:paddingBottom="24dp">
+        android:paddingStart="18dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="20dp">
+
+        <!-- Top bar: live server chip (FiveM style) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/horizon_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="10dp">
+
+            <View
+                android:id="@+id/server_status_dot"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:background="@drawable/horizon_status_online" />
+
+            <TextView
+                android:id="@+id/server_status_text"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-bold"
+                android:text="HORIZON RP • جارٍ الاتصال..."
+                android:textColor="@color/white"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/server_players_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-bold"
+                android:text="-- / --"
+                android:textColor="#00E5A0"
+                android:textSize="13sp" />
+        </LinearLayout>
 
         <ImageView
             android:id="@+id/imageView"
-            android:layout_width="92dp"
-            android:layout_height="92dp"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_marginTop="10dp"
             android:contentDescription="شعار Horizon RP"
             android:scaleType="fitCenter"
             app:srcCompat="@drawable/logo" />
 
         <TextView
-            android:id="@+id/textView9"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="4dp"
             android:fontFamily="sans-serif-bold"
             android:gravity="center"
-            android:text="هورايزن آر بي • لوس سانتوس"
+            android:text="HORIZON RP"
             android:textColor="@color/white"
-            android:textSize="20sp" />
+            android:textSize="26sp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
+            android:layout_marginTop="2dp"
             android:gravity="center"
-            android:text="عِش قصتك في عالم Horizon RP"
-            android:textColor="#D9FFFFFF"
-            android:textSize="14sp" />
+            android:text="MODERN LOS SANTOS • FIVEM STYLE"
+            android:textColor="#FFC107"
+            android:textSize="11sp" />
 
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:text="عِش قصتك في لوس سانتوس الحديثة — خريطة LSME داخل اللعبة"
+            android:textColor="#D9FFFFFF"
+            android:textSize="13sp" />
+
+        <!-- Server info card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/horizon_card"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-bold"
+                android:text="سيرفر Horizon RP الرسمي"
+                android:textColor="@color/white"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/server_address_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="85.208.9.224:5774"
+                android:textColor="#00E5A0"
+                android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="خريطة لوس سانتوس الحديثة LSME • شغل وفلوس • سباقات • بنك • فصائل شرطة ومسعفين • /help داخل اللعبة"
+                android:textColor="#D9FFFFFF"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Big connect button (FiveM style) -->
         <Button
             android:id="@+id/home_connect_button"
             android:layout_width="match_parent"
-            android:layout_height="54dp"
+            android:layout_height="58dp"
             android:layout_marginTop="16dp"
             android:background="@drawable/horizon_button"
             android:fontFamily="sans-serif-bold"
             android:stateListAnimator="@null"
-            android:text="دخول إلى السيرفر"
+            android:text="▶  دخول إلى السيرفر"
             android:textAllCaps="false"
             android:textColor="@color/white"
-            android:textSize="17sp" />
+            android:textSize="18sp" />
 
         <LinearLayout
             android:id="@+id/discord_card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="12dp"
             android:background="@drawable/horizon_card"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center_vertical"
-            android:minHeight="82dp"
+            android:minHeight="76dp"
             android:orientation="horizontal"
-            android:padding="14dp">
+            android:padding="12dp">
 
             <ImageView
                 android:id="@+id/discord_logo"
@@ -119,7 +200,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
+            android:layout_marginTop="16dp"
             android:fontFamily="sans-serif-bold"
             android:text="تابع أخبار Horizon RP"
             android:textColor="@color/white"
@@ -156,7 +237,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
             android:gravity="center"
-            android:text="هورايزن آر بي • لوس سانتوس"
+            android:text="Horizon RP v5 • Modern Los Santos • سيرفر واحد رسمي"
             android:textColor="#BFFFFFFF"
             android:textSize="11sp" />
     </LinearLayout>
