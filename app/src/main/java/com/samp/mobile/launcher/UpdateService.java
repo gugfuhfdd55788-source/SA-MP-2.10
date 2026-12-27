@@ -510,7 +510,8 @@ public class UpdateService extends Service {
             Log.d("x1y2z", "startDataUpdating " + mUpdateGameDataSize + " " + mUpdateGameDataSizeUpdated);
 
             mDownloadingStatus = true;
-            String downloadUrl = entryPath.startsWith("http") ? entryPath.substring(0, Math.max(0, entryPath.indexOf('#'))) : HorizonConfig.FILES_BASE_URL + entryPath;
+            int hashPos = entryPath.indexOf('#');
+            String downloadUrl = entryPath.startsWith("http") ? (hashPos >= 0 ? entryPath.substring(0, hashPos) : entryPath) : HorizonConfig.FILES_BASE_URL + entryPath;
             PRDownloader.download(downloadUrl, string.replace(arrayList1.get(intRef.element).toString(), ""), String.valueOf(arrayList1.get(intRef.element))).build().setOnStartOrResumeListener(null).setOnPauseListener(null).setOnCancelListener(null).setOnProgressListener(new OnProgressListener() {
                 @Override
                 public void onProgress(Progress progress) {
