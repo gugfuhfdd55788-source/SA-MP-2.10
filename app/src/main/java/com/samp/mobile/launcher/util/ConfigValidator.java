@@ -106,7 +106,14 @@ public final class ConfigValidator {
                 path = path.trim();
                 if (path.isEmpty() || "assetfile.txt".equals(path)) continue;
                 File destination = new File(root, path);
-                if (!destination.isFile() || destination.length() == 0L) {
+                // Horizon RP rollback (2026-12-28): SAMP/gta.dat MUST always
+                // match the bundled LSME map. Devices that ran the Downtown
+                // [V] pack have an external gta.dat with hdt.IDE/IPL lines
+                // that crashes the game; the copy-if-missing rule would keep
+                // that broken file forever, so this one file is always
+                // overwritten from the APK assets.
+                boolean forceOverwrite = "SAMP/gta.dat".equals(path);
+                if (forceOverwrite || !destination.isFile() || destination.length() == 0L) {
                     if (!copyAsset(context.getAssets(), path, destination)) {
                         Log.e(TAG, "Unable to materialize asset: " + path);
                         ok = false;
