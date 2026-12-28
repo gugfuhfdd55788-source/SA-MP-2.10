@@ -178,6 +178,41 @@ void InitGame(RPCParameters* rpcParams)
 #include "java/jniutil.h"
 extern CJavaWrapper* pJavaWrapper;
 int Button2Show;
+static bool IsValidUtf8(const std::string& text)
+{
+	const unsigned char* bytes = reinterpret_cast<const unsigned char*>(text.data());
+	size_t i = 0;
+	while (i < text.size())
+	{
+		unsigned char c = bytes[i];
+		size_t count;
+		uint32_t codepoint;
+		if (c <= 0x7F) { ++i; continue; }
+		if (c >= 0xC2 && c <= 0xDF) { count = 1; codepoint = c & 0x1F; }
+		else if (c >= 0xE0 && c <= 0xEF) { count = 2; codepoint = c & 0x0F; }
+		else if (c >= 0xF0 && c <= 0xF4) { count = 3; codepoint = c & 0x07; }
+		else return false;
+		if (i + count >= text.size()) return false;
+		for (size_t j = 1; j <= count; ++j)
+		{
+			if ((bytes[i + j] & 0xC0) != 0x80) return false;
+			codepoint = (codepoint << 6) | (bytes[i + j] & 0x3F);
+		}
+		if ((count == 1 && codepoint < 0x80) || (count == 2 && codepoint < 0x800) ||
+			(count == 3 && codepoint < 0x10000) || (codepoint >= 0xD800 && codepoint <= 0xDFFF) ||
+			codepoint > 0x10FFFF) return false;
+		i += count + 1;
+	}
+	return true;
+}
+
+static std::string ServerTextToUtf8(const char* text)
+{
+	if (!text) return std::string();
+	std::string value(text);
+	return IsValidUtf8(value) ? value : Encoding::cp2utf(value);
+}
+
 void DialogBox(RPCParameters *rpcParams)
 {
 	Log::traceLastFunc("[RPC-IN] DialogBox");
@@ -261,7 +296,11 @@ void DialogBox(RPCParameters *rpcParams)
 			//MyLog("lol2 %s", szButton2);
 		}
 		//pUI->dialog()->show(wDialogID, style, Encoding::cp2utf(szTitle), Encoding::cp2utf(szMessage), Encoding::cp2utf(szButton1), Encoding::cp2utf(szButton2));
-		pJavaWrapper->ShowDialog(byteDialogStyle, wDialogID, (char*)Encoding::cp2utf(szTitle).c_str(), (char*) Encoding::cp2utf(szMessage).c_str(), (char*) Encoding::cp2utf(szButton1).c_str(), (char*) Encoding::cp2utf(szButton2).c_str());
+		std::string titleUtf8 = ServerTextToUtf8(szTitle);
+		std::string messageUtf8 = ServerTextToUtf8(szMessage);
+		std::string button1Utf8 = ServerTextToUtf8(szButton1);
+		std::string button2Utf8 = ServerTextToUtf8(szButton2);
+		pJavaWrapper->ShowDialog(byteDialogStyle, wDialogID, (char*)titleUtf8.c_str(), (char*)messageUtf8.c_str(), (char*)button1Utf8.c_str(), (char*)button2Utf8.c_str());
 	}
 
 	return;
@@ -293,7 +332,7 @@ void Chat(RPCParameters *rpcParams)
 	CPlayerPool *pPlayerPool = pNetGame->GetPlayerPool();
 	if (playerId == pPlayerPool->GetLocalPlayerID()) 
 	{
-		if (pUI) pUI->chat()->addChatMessage(Encoding::cp2utf(szMessage),
+		if (pUI) pUI->chat()->addChatMessage(ServerTextToUtf8(szMessage),
 			pPlayerPool->GetLocalPlayerName(), UI::fixcolor(pPlayerPool->GetLocalPlayer()->GetPlayerColorAsRGBA()));
 	}
 	else {
@@ -327,7 +366,7 @@ void ClientMessage(RPCParameters *rpcParams)
 		bsData.Read(szMsg, dwStrLen);
 		szMsg[dwStrLen] = '\0';
 		Log::addParameter("szMsg", szMsg);
-		if (pUI) pUI->chat()->addClientMessage(Encoding::cp2utf(szMsg), UI::fixcolor(dwColor));
+		if (pUI) pUI->chat()->addClientMessage(ServerTextToUtf8(szMsg), UI::fixcolor(dwColor));
 	}
 }
 // 0.3.7
