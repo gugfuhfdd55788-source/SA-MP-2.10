@@ -1,0 +1,6 @@
+hostname = iota.optikli.com
+username = CHANGE_ME
+password = CHANGE_ME
+database = CHANGE_ME
+
+# انسخ هذا الملف على الهوست باسم mysql.ini وضع بياناتك السرية.
