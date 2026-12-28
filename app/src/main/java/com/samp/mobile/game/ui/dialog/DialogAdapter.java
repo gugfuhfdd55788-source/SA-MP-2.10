@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Gravity;
 import android.view.animation.Animation;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -58,6 +59,12 @@ public class DialogAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>
             this.mFields[1] = (TextView) view.findViewById(R.id.item_field2);
             this.mFields[2] = (TextView) view.findViewById(R.id.item_field3);
             this.mFields[3] = (TextView) view.findViewById(R.id.item_field4);
+            for (TextView field : this.mFields) {
+                field.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
+                field.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+                field.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+                field.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+            }
         }
 
         public View getMView() {

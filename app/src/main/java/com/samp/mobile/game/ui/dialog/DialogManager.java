@@ -13,6 +13,7 @@ import android.view.Gravity;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
 import android.view.inputmethod.InputMethodManager;
+import android.graphics.Typeface;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.TextView;
@@ -94,6 +95,7 @@ public class DialogManager {
         view.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
         view.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         view.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+        view.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             view.setTextLocale(Locale.forLanguageTag("ar"));
         }
