@@ -217,7 +217,6 @@ void DoInitStuff()
 		pAudioStream->Initialize();
 
 		pUI->splashscreen()->setVisible(false);
-		pUI->chat()->setVisible(true);
 		pUI->buttonpanel()->setVisible(true);
 
 		pGame->Initialize();

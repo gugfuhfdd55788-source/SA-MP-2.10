@@ -54,26 +54,19 @@ void Chat::addClientMessage(const std::string& message, const ImColor& color)
 
 void Chat::addMessage(const std::string& message, const ImColor& color)
 {
-	if (this->itemsCount() > UISettings::chatMaxMessages())
-	{
-		this->removeItem(0);
-	}
-
-	MessageItem* item = new MessageItem(message, color);
-	this->addItem(item);
-	/*if(!active())*/ this->setScrollY(1.0f);
+	// The chat UI is intentionally disabled. Keep this sink method so network
+	// RPC handlers can continue to report messages without retaining history.
+	(void)message;
+	(void)color;
 }
 
 void Chat::addPlayerMessage(const std::string& message, const std::string& nick, const ImColor& nick_color)
 {
-	if (this->itemsCount() > UISettings::chatMaxMessages())
-	{
-		this->removeItem(0);
-	}
-
-	PlayerMessageItem* item = new PlayerMessageItem(message, nick, nick_color);
-	this->addItem(item);
-	/*if(!active())*/ this->setScrollY(1.0f);
+	// The chat UI is intentionally disabled. Keep this sink method so player
+	// message RPCs remain harmless and the network layer stays unchanged.
+	(void)message;
+	(void)nick;
+	(void)nick_color;
 }
 
 void Chat::draw(ImGuiRenderer* renderer)

@@ -3,6 +3,7 @@ package com.samp.mobile.game.ui.dialog;
 
 import android.app.Activity;
 import android.content.Context;
+import android.os.Build;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.text.TextDirectionHeuristics;
@@ -28,6 +29,7 @@ import com.samp.mobile.launcher.util.Util;
 
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Locale;
 
 @Obfuscate
 public class DialogManager {
@@ -86,10 +88,15 @@ public class DialogManager {
     private void applyArabicDirection(TextView view) {
         if (view == null) return;
 
+        // Android TextView performs Arabic shaping and bidirectional layout;
+        // keep FIRST_STRONG so mixed Arabic/Latin server text remains readable.
         view.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
         view.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
         view.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         view.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            view.setTextLocale(Locale.forLanguageTag("ar"));
+        }
     }
 
     public DialogManager(Activity activity) {
