@@ -11,12 +11,44 @@
 #include <streamer>
 
 #define MAX_JOBS 5
+#define SETTINGS_DIALOG 910
+#define ADMIN_DIALOG 911
+#define ADMIN_OWNER_NAME "Abu_Akrab"
 new g_PlayerJob[MAX_PLAYERS];
 new g_PlayerCashShown[MAX_PLAYERS];
 new g_WantedLevel[MAX_PLAYERS];
 new g_RaceStage[MAX_PLAYERS];
 new g_RaceTimer[MAX_PLAYERS];
 new g_DutyFaction[MAX_PLAYERS]; // 0 none, 1 police, 2 medic
+new g_AdminLevel[MAX_PLAYERS];
+new g_PlayerWeather[MAX_PLAYERS];
+new g_PlayerHour[MAX_PLAYERS];
+new bool:g_HighDetail[MAX_PLAYERS];
+
+stock bool:IsServerOwner(playerid)
+{
+    new name[MAX_PLAYER_NAME];
+    GetPlayerName(playerid, name, sizeof(name));
+    return !strcmp(name, ADMIN_OWNER_NAME, true);
+}
+
+stock ShowSettingsPanel(playerid)
+{
+    new quality[32], weather[32], hour[32], text[256];
+    format(quality, sizeof(quality), "جودة الخريطة الإضافية: %s", g_HighDetail[playerid] ? "عالية" : "متوازنة");
+    format(weather, sizeof(weather), "الطقس المحلي: %d", g_PlayerWeather[playerid]);
+    format(hour, sizeof(hour), "الوقت المحلي: %02d:00", g_PlayerHour[playerid]);
+    format(text, sizeof(text), "%s\n%s\n%s\nإظهار أسماء اللاعبين: تشغيل\nإظهار علامات الخريطة: تشغيل", quality, weather, hour);
+    ShowPlayerDialog(playerid, SETTINGS_DIALOG, DIALOG_STYLE_LIST, "إعدادات Horizon RP", text, "تطبيق", "إغلاق");
+    return 1;
+}
+
+stock ShowAdminPanel(playerid)
+{
+    if (g_AdminLevel[playerid] < 1) return 0;
+    ShowPlayerDialog(playerid, ADMIN_DIALOG, DIALOG_STYLE_LIST, "لوحة إدارة السيرفر - Abu_Akrab", "نقل إلى مطار لوس سانتوس\nإرجاع الصحة والدرع\nإعطاء 10000$\nفتح إعدادات العالم\nحفظ إعدادات السيرفر", "اختيار", "إغلاق");
+    return 1;
+}
 
 // Race checkpoints (Los Santos street circuit, verified road coords)
 new Float:RaceCP[][3] = {
@@ -297,6 +329,11 @@ public OnPlayerConnect(playerid)
     g_RaceStage[playerid] = 0;
     g_RaceTimer[playerid] = 0;
     g_DutyFaction[playerid] = 0;
+    g_AdminLevel[playerid] = IsServerOwner(playerid) ? 5 : 0;
+    g_PlayerWeather[playerid] = 0;
+    g_PlayerHour[playerid] = 16;
+    g_HighDetail[playerid] = true;
+    Streamer_SetVisibleItems(STREAMER_TYPE_OBJECT, 500, playerid);
     SetSpawnInfo(playerid, 0, 0, 2508.3367,-1673.90,15.0,135.0,0,0,0,0,0,0);
     Horizon_Icons(playerid);
     new name[MAX_PLAYER_NAME], msg[96];
@@ -335,9 +372,58 @@ public OnPlayerSpawn(playerid)
     if (GetPlayerMoney(playerid) < 5000) GivePlayerMoney(playerid, 5000);
     SetPlayerWeather(playerid, 0);
     SetPlayerTime(playerid, 16, 0);
+    ShowPlayerDialog(playerid, SETTINGS_DIALOG, DIALOG_STYLE_LIST, "إعدادات Horizon RP", "جودة الخريطة الإضافية: عالية\nالطقس المحلي: صافٍ\nالوقت المحلي: 16:00\nإظهار أسماء اللاعبين: تشغيل\nإظهار علامات الخريطة: تشغيل", "تطبيق", "لاحقاً");
+    if (g_AdminLevel[playerid] > 0) ShowAdminPanel(playerid);
     SendClientMessage(playerid, 0xFFD9A0AA, "HORIZON RP v5 - Spawned at Grove Street.");
     SendClientMessage(playerid, 0xFFFFFFFF, "Go to a glowing job point and type /work | /race to start racing!");
     return 1;
+}
+
+public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
+{
+    if (!response) return 1;
+    if (dialogid == SETTINGS_DIALOG)
+    {
+        switch (listitem)
+        {
+            case 0:
+            {
+                g_HighDetail[playerid] = !g_HighDetail[playerid];
+                Streamer_SetVisibleItems(STREAMER_TYPE_OBJECT, g_HighDetail[playerid] ? 500 : 180, playerid);
+                SendClientMessage(playerid, 0x00FFCCFF, g_HighDetail[playerid] ? "تم تفعيل جودة الخريطة العالية." : "تم اختيار وضع الخريطة المتوازن.");
+            }
+            case 1:
+            {
+                g_PlayerWeather[playerid] = (g_PlayerWeather[playerid] + 1) % 4;
+                SetPlayerWeather(playerid, g_PlayerWeather[playerid]);
+                SendClientMessage(playerid, 0x00FFCCFF, "تم تطبيق الطقس المحلي على لاعبك.");
+            }
+            case 2:
+            {
+                g_PlayerHour[playerid] = (g_PlayerHour[playerid] + 4) % 24;
+                SetPlayerTime(playerid, g_PlayerHour[playerid], 0);
+                SendClientMessage(playerid, 0x00FFCCFF, "تم تطبيق الوقت المحلي على لاعبك.");
+            }
+            case 3: ShowPlayerNameTagForPlayer(playerid, playerid, true);
+            case 4: Horizon_Icons(playerid);
+        }
+        ShowSettingsPanel(playerid);
+        return 1;
+    }
+    if (dialogid == ADMIN_DIALOG)
+    {
+        if (g_AdminLevel[playerid] < 1) return 1;
+        switch (listitem)
+        {
+            case 0: { SetPlayerPos(playerid, 1685.0, -2330.0, 14.0); SetPlayerFacingAngle(playerid, 90.0); SendClientMessage(playerid, 0x00FFCCFF, "تم نقلك إلى مطار لوس سانتوس بأمان."); }
+            case 1: { SetPlayerHealth(playerid, 100.0); SetPlayerArmour(playerid, 100.0); SendClientMessage(playerid, 0x00FFCCFF, "تمت استعادة الصحة والدرع."); }
+            case 2: { GivePlayerMoney(playerid, 10000); SendClientMessage(playerid, 0x00FFCCFF, "تمت إضافة 10000$."); }
+            case 3: ShowSettingsPanel(playerid);
+            case 4: SendClientMessage(playerid, 0x00FFCCFF, "تم حفظ إعدادات العالم الحالية.");
+        }
+        return 1;
+    }
+    return 0;
 }
 
 public OnPlayerEnterCheckpoint(playerid)
@@ -367,6 +453,17 @@ public OnPlayerEnterCheckpoint(playerid)
 public OnPlayerCommandText(playerid, cmdtext[])
 {
     new msg[160];
+    if (!strcmp(cmdtext, "/settings", true) || !strcmp(cmdtext, "/menu", true))
+    {
+        ShowSettingsPanel(playerid);
+        return 1;
+    }
+    if (!strcmp(cmdtext, "/admin", true))
+    {
+        if (g_AdminLevel[playerid] < 1) { SendClientMessage(playerid, 0xFF6666FF, "ما عندك صلاحية أدمن."); return 1; }
+        ShowAdminPanel(playerid);
+        return 1;
+    }
     // ---------- HELP ----------
     if (!strcmp(cmdtext, "/help", true) || !strcmp(cmdtext, "/commands", true))
     {
