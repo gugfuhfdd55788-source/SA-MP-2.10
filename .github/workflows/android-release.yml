@@ -68,8 +68,8 @@ jobs:
           unzip -l "$APK" | grep -E 'assets/SAMP/gta\.dat'
           unzip -l "$APK" | grep -E 'assets/data/maps/lsme/lsme\.IPL'
           unzip -l "$APK" | grep -E 'assets/data/maps/lsme/lsme\.IDE'
-          unzip -p "$APK" assets/SAMP/gta.dat | grep -F 'DATA\MAPS\lsme\lsme.IPL'
-          unzip -p "$APK" assets/SAMP/gta.dat | grep -F 'DATA\MAPS\lsme\lsme.IDE'
+          # Original Los Santos: the bundled gta.dat must not load the LSME map any more
+          ! unzip -p "$APK" assets/SAMP/gta.dat | grep -F 'lsme'
           "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose "$APK"
           sha256sum "$APK"
 
