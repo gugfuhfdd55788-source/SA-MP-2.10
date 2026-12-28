@@ -185,6 +185,47 @@ stock Horizon_Landmarks()
     return 1;
 }
 
+// Mobile-safe visual upgrade: uses only stock SA models already available in GTA.
+// It adds a more modern city feel without requiring missing HDT/LSME model files.
+stock Horizon_VisualUpgrade()
+{
+    // Grove Street: landscaped boulevard and upgraded entrance.
+    for (new Float:x = 2450.0; x <= 2580.0; x += 32.5)
+    {
+        CreateDynamicObject(1280, x, -1660.0, 13.0, 0.0, 0.0, 90.0, -1, -1, -1, 120.0, 220.0);
+        CreateDynamicObject(1359, x, -1693.0, 13.2, 0.0, 0.0, 0.0, -1, -1, -1, 120.0, 220.0);
+        AddPalm(x, -1648.0, 13.0, 180.0);
+    }
+    // Pershing Square: benches, planters and warm perimeter lighting.
+    for (new Float:x = 1460.0; x <= 1560.0; x += 25.0)
+    {
+        CreateDynamicObject(1281, x, -1700.0, 13.3, 0.0, 0.0, 0.0, -1, -1, -1, 100.0, 200.0);
+        CreateDynamicObject(638, x, -1600.0, 13.2, 0.0, 0.0, 180.0, -1, -1, -1, 100.0, 200.0);
+        AddNeonBar(x, -1650.0, 14.0, 0.0);
+    }
+    // Downtown: street furniture and a clean illuminated avenue.
+    for (new Float:y = -1690.0; y <= -1480.0; y += 35.0)
+    {
+        CreateDynamicObject(1215, 1488.0, y, 13.2, 0.0, 0.0, 0.0, -1, -1, -1, 110.0, 220.0);
+        CreateDynamicObject(1215, 1536.0, y, 13.2, 0.0, 0.0, 0.0, -1, -1, -1, 110.0, 220.0);
+    }
+    // Airport approach: palms, barriers and visible terminal lighting.
+    for (new Float:x = 1580.0; x <= 1880.0; x += 50.0)
+    {
+        AddPalm(x, -2290.0, 13.5, 90.0);
+        CreateDynamicObject(1238, x, -2328.0, 13.6, 0.0, 0.0, 0.0, -1, -1, -1, 120.0, 220.0);
+        AddNeonBar(x, -2318.0, 14.0, 0.0);
+    }
+    // Idlewood: small park pockets to break up the default empty streets.
+    for (new Float:x = 1840.0; x <= 2140.0; x += 60.0)
+    {
+        CreateDynamicObject(1280, x, -1760.0, 13.1, 0.0, 0.0, 90.0, -1, -1, -1, 100.0, 200.0);
+        CreateDynamicObject(823, x + 8.0, -1758.0, 12.8, 0.0, 0.0, 0.0, -1, -1, -1, 100.0, 200.0);
+    }
+    CreateDynamic3DTextLabel("HORIZON CITY DISTRICT", 0x00FFCCFF, 1512.0, -1545.0, 27.0, 100.0);
+    return 1;
+}
+
 stock Horizon_ModernCars()
 {
     AddStaticVehicle(411, 2530.0,-1690.0,13.5,270.0,1,1);
@@ -312,6 +353,7 @@ public OnGameModeInit()
     Horizon_Boulevards();
     Horizon_JobObjects();
     Horizon_Landmarks();
+    Horizon_VisualUpgrade();
     Horizon_Characters();
     SetTimer("Horizon_NPCTick", 2000, true);
     AddPlayerClass(0,   2508.3367,-1673.90,15.0,135.0,0,0,0,0,0,0);
