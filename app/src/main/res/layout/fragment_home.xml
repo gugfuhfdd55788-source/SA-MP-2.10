@@ -79,7 +79,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:gravity="center"
-            android:text="MODERN LOS SANTOS • FIVEM STYLE"
+            android:text="لوس سانتوس الحديثة • أسلوب لعب تقمّص الأدوار"
             android:textColor="#FFC107"
             android:textSize="11sp" />
 
@@ -237,7 +237,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
             android:gravity="center"
-            android:text="Horizon RP v5 • Modern Los Santos • سيرفر واحد رسمي"
+            android:text="Horizon RP v5 • لوس سانتوس الحديثة • سيرفر واحد رسمي"
             android:textColor="#BFFFFFFF"
             android:textSize="11sp" />
     </LinearLayout>
