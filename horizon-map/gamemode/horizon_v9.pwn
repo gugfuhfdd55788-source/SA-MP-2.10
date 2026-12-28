@@ -159,7 +159,7 @@ stock Horizon_ModernCars()
     AddStaticVehicle(402, 2525.0,-1650.0,13.5,90.0,3,3);
     AddStaticVehicle(522, 2505.0,-1655.0,13.5,180.0,3,3);
     AddStaticVehicle(496, 2495.0,-1685.0,13.5,0.0,6,6);
-    AddStaticVehicle(400, 2510.0,-1675.0,13.5,90.0,0,0);
+    AddStaticVehicle(400, 2476.0,-1668.5,13.5,90.0,0,0); // moved off the player spawn point (2508,-1674)
     AddStaticVehicle(559, 2535.0,-1690.0,13.5,270.0,0,0);
     AddStaticVehicle(429, 2490.0,-1650.0,13.5,90.0,1,1);
     AddStaticVehicle(579, 1700.0,-2300.0,14.0,90.0,1,1);
