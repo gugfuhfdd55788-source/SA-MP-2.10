@@ -2,7 +2,6 @@
 # Load IDEs first, then the models and after that the IPLs
 #
 
-IMG DATA\PATHS\CARREC.IMG
 IMG DATA\SCRIPT\SCRIPT.IMG
 IMG MODELS\CUTSCENE.IMG
 
@@ -12,7 +11,6 @@ SPLASH loadsc2
 # Object types
 #
 IDE DATA\MAPS\generic\vegepart.IDE
-IDE DATA\MAPS\lsme\lsme.IDE
 IDE DATA\MAPS\generic\barriers.IDE
 IDE DATA\MAPS\generic\dynamic.IDE
 IDE DATA\MAPS\generic\dynamic2.IDE
@@ -72,6 +70,12 @@ IDE DATA\MAPS\veh_mods\veh_mods.IDE
 
 # txd parents
 IDE DATA\TXDCUT.IDE
+
+# sa-mp additions
+IDE SAMP\samp.IDE
+
+# Horizon RP: LSME map (stock models only)
+IDE DATA\MAPS\lsme\lsme.IDE
 
 # have to load map.zon before any of the IPLs
 IPL DATA\MAP.ZON

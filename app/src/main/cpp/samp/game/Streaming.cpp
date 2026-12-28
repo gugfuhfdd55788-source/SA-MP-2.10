@@ -238,7 +238,9 @@ int CStreaming::AddImageToList(char const* pFileName, bool bNotPlayerImg) {
     }
 
     if (fileIndex >= TOTAL_IMG_ARCHIVES) {
-        assert("AddImageToList");
+        // No free slot: writing past ms_files corrupts memory and crashes the game.
+        FLog("AddImageToList | no free IMG slot for %s", pFileName);
+        return -1;
     }
 
     // free slot found, load the IMG file

@@ -317,7 +317,11 @@ public class UpdateService extends Service {
                         if (!fileData.getName().equals("settings.ini")) {
                             String str = getExternalFilesDir(null) + "/";
                             File file = new File(str + fileData.getPath());
-                            if (!file.exists() || file.length() != fileData.getSize()) {
+                            // SAMP/gta.dat is shipped inside the APK (channel file + LSME
+                            // lines) and re-copied on every start by ConfigValidator, so
+                            // the channel copy must not be downloaded over it.
+                            boolean bundledInApk = "SAMP/gta.dat".equals(fileData.getPath());
+                            if (!bundledInApk && (!file.exists() || file.length() != fileData.getSize())) {
                                 // Horizon RP texdb download fix (logcat 2026-12-23):
                                 // the native engine crashed in CFont::Initialise
                                 // because texdb/ was never downloaded. Root cause:

@@ -2,7 +2,6 @@
 # Load IDEs first, then the models and after that the IPLs
 #
 
-IMG DATA\PATHS\CARREC.IMG
 IMG DATA\SCRIPT\SCRIPT.IMG
 IMG MODELS\CUTSCENE.IMG
 
@@ -71,6 +70,9 @@ IDE DATA\MAPS\veh_mods\veh_mods.IDE
 
 # txd parents
 IDE DATA\TXDCUT.IDE
+
+# sa-mp additions
+IDE SAMP\samp.IDE
 
 # have to load map.zon before any of the IPLs
 IPL DATA\MAP.ZON
