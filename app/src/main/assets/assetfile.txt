@@ -1,4 +1,4 @@
-128
+126
 assetfile.txt
 scache.txt
 scache_small.txt
@@ -125,5 +125,3 @@ xml/part_data.xml
 SAMP/gta.dat
 data/maps/lsme/lsme.IPL
 data/maps/lsme/lsme.IDE
-data/maps/hdt/hdt.IDE
-data/maps/hdt/hdt.IPL

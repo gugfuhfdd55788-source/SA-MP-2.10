@@ -265,7 +265,6 @@ void CStreaming::InitImageList() {
     CStreaming::AddImageToList("TEXDB\\SAMP.IMG", true);
     CStreaming::AddImageToList("TEXDB\\SAMPCOL.IMG", true);
     // Horizon RP: Downtown Los Santos [V] pack (downloaded by launcher, optional until present)
-    CStreaming::AddImageToList("TEXDB\\HORIZON_DT.IMG", true);
 #endif
 }
 

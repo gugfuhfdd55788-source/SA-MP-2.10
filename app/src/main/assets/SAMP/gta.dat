@@ -13,7 +13,6 @@ SPLASH loadsc2
 #
 IDE DATA\MAPS\generic\vegepart.IDE
 IDE DATA\MAPS\lsme\lsme.IDE
-IDE DATA\MAPS\hdt\hdt.IDE
 IDE DATA\MAPS\generic\barriers.IDE
 IDE DATA\MAPS\generic\dynamic.IDE
 IDE DATA\MAPS\generic\dynamic2.IDE
@@ -87,7 +86,6 @@ SPLASH loadsc2
 
 IPL DATA\MAPS\LA\LAn.IPL
 IPL DATA\MAPS\lsme\lsme.IPL
-IPL DATA\MAPS\hdt\hdt.IPL
 IPL DATA\MAPS\LA\LAn2.IPL
 IPL DATA\MAPS\LA\LAs.IPL
 IPL DATA\MAPS\LA\LAs2.IPL

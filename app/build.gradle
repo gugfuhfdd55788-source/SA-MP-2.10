@@ -28,8 +28,8 @@ android {
         applicationId "com.samp.mobile"
         minSdk 26
         targetSdk 34
-        versionCode 2109
-        versionName "2.1.9-horizon-dt"
+        versionCode 2110
+        versionName "2.1.10-lsme-rollback"
 
         multiDexEnabled true
 
