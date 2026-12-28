@@ -29,6 +29,20 @@ jobs:
             cmake;3.30.3
             ndk;26.2.11394342
 
+      - name: Create CI signing key
+        shell: bash
+        run: |
+          mkdir -p ../keys
+          keytool -genkeypair -v \
+            -keystore ../keys/new.jks \
+            -storepass 123123 \
+            -keypass 123123 \
+            -alias key0 \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname 'CN=Horizon RP,O=Horizon RP,C=IQ'
+
       - name: Build debug APK
         run: |
           chmod +x ./gradlew
