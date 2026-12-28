@@ -102,6 +102,7 @@ const SCRIPT_COMMAND get_ground_z							= { 0x02ce, "fffv" };	// x, y, z, var_gr
 const SCRIPT_COMMAND create_radar_marker_icon				= { 0x0570, "fffiv" };
 const SCRIPT_COMMAND create_icon_marker_sphere				= { 0x02A7, "fffiv" };
 const SCRIPT_COMMAND create_radar_marker_without_sphere		= { 0x04CE, "fffiv" };
+const SCRIPT_COMMAND display_radar							= { 0x0581, "i" };
 const SCRIPT_COMMAND show_on_radar							= { 0x0168, "ii" };
 const SCRIPT_COMMAND create_marker_icon						= { 0x02A8, "fffiv" };
 const SCRIPT_COMMAND is_actor_near_point_3d					= { 0x00FE, "iffffffi" };

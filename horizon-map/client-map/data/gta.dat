@@ -74,9 +74,6 @@ IDE DATA\TXDCUT.IDE
 # sa-mp additions
 IDE SAMP\samp.IDE
 
-# Horizon RP: LSME map (stock models only)
-IDE DATA\MAPS\lsme\lsme.IDE
-
 # have to load map.zon before any of the IPLs
 IPL DATA\MAP.ZON
 # IPL DATA\NAVIG.ZON
@@ -89,7 +86,6 @@ IPL DATA\INFO.ZON
 SPLASH loadsc2
 
 IPL DATA\MAPS\LA\LAn.IPL
-IPL DATA\MAPS\lsme\lsme.IPL
 IPL DATA\MAPS\LA\LAn2.IPL
 IPL DATA\MAPS\LA\LAs.IPL
 IPL DATA\MAPS\LA\LAs2.IPL

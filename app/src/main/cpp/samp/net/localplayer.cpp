@@ -127,6 +127,21 @@ bool CLocalPlayer::Process()
 		uint16_t wKeys, lrAnalog, udAnalog;
 		wKeys = m_pPlayerPed->GetKeys(&lrAnalog, &udAnalog, false);
 
+		// Horizon RP: the minimap is shown only while the player is inside a vehicle.
+		// Showing happens once on entering; hiding is repeated because respawn turns the HUD back on.
+		{
+			static int iRadarShown = -1;
+			static uint32_t dwRadarTick = 0;
+			const int iWantRadar = m_pPlayerPed->IsInVehicle() ? 1 : 0;
+			const uint32_t dwRadarNow = GetTickCount();
+			if (iRadarShown != iWantRadar || (!iWantRadar && dwRadarNow - dwRadarTick > 1000))
+			{
+				iRadarShown = iWantRadar;
+				dwRadarTick = dwRadarNow;
+				ScriptCommand(&display_radar, iWantRadar);
+			}
+		}
+
 		uint32_t dwThisTick = GetTickCount();
 
 		if(m_pPlayerPed->GetDanceStyle() != -1) 
