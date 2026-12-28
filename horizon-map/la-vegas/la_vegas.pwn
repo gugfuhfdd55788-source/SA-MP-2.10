@@ -138,6 +138,8 @@ public OnPlayerCommandText(playerid, cmdtext[])
     }
     if (!strcmp(cmdtext, "/goto ", true, 6))
     {
+        // Only numbers are ours; "/goto airport" etc. belongs to the gamemode.
+        if (cmdtext[6] < '0' || cmdtext[6] > '9') return 0;
         if (!LAV_CanTeleport(playerid)) return 1;
         new n = strval(cmdtext[6]);
         if (!LAV_Teleport(playerid, n - 1))
